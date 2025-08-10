@@ -1,0 +1,157 @@
+
+file_get_contents("php://input")
+file_get_contents() là một hàm trong PHP dùng để đọc toàn bộ nội dung từ một file vào một chuỗi.
+
+"php://input" là một luồng (stream) đặc biệt trong PHP, dùng để đọc dữ liệu raw (thô) được gửi qua request body, thường là từ các phương thức như POST, PUT, DELETE mà không cần dùng đến $_POST.
+
+
+
+json_decode(...)
+Hàm json_decode() dùng để chuyển chuỗi JSON thành đối tượng hoặc mảng trong PHP.
+
+json_decode() mặc định sẽ trả về một object (stdClass),
+
+
+Mặc định, kết quả là một đối tượng PHP (kiểu stdClass). Nếu bạn muốn kết quả là mảng, thì truyền thêm đối số true.
+
+ json_encode là gì?
+json_encode() là hàm trong PHP dùng để chuyển dữ liệu PHP (array hoặc object) thành chuỗi JSON.
+
+🔧 Cú pháp:
+php
+Copy
+Edit
+json_encode($value, $options = 0, $depth = 512);
+$value: Mảng hoặc đối tượng PHP mà bạn muốn chuyển sang JSON
+
+Kết quả là một chuỗi JSON
+
+++ Tại sao khi gửi dữ liệu qua <form> không cần chuyển sang JSON?
+✅ Vì trình duyệt đã tự động định dạng dữ liệu theo kiểu application/x-www-form-urlencoded hoặc multipart/form-data, chứ không phải JSON.
+
+khi dữ liệu gửi từ form đi có dạng 
+Trình duyệt gửi dữ liệu theo dạng key=value, ví dụ:
+
+fullname=Hung&age=2
+
+
+=================================
+lệnh file_exists
+
+lệnh file_put_contents($filename, $data, $flags);
+
+dùng để ghi dữ liệu vào file 
+Tham số	Ý nghĩa
+$filename: 	Tên file hoặc đường dẫn đến file cần ghi
+$data:	Nội dung (chuỗi) cần ghi vào file
+$flags (tùy chọn):	Tuỳ chọn ghi như thêm vào file (FILE_APPEND),khóa file (LOCK_EX), v.v.
+
+
+
+
+✅ Giải thích từng hàm:
+1. count($array)
+Là một hàm PHP có sẵn.
+
+Dùng để đếm số phần tử trong mảng.
+
+Ví dụ:
+$data = [1, 2, 3];
+echo count($data); // Kết quả: 3
+
+2. end($array)
+Cũng là một hàm có sẵn trong PHP.
+
+Dùng để di chuyển con trỏ nội bộ của mảng đến phần tử cuối cùng, rồi trả về phần tử đó.
+
+Ví dụ:
+$data = [1, 2, 3];
+echo end($data); // Kết quả: 3
+
+
+
+
+✅ Cú pháp đầy đủ của array_filter:
+array_filter(array $array, ?callable $callback = null, int $mode = 0): array
+$array: Mảng gốc cần lọc.
+
+$callback: Hàm ẩn danh (anonymous function) hoặc tên hàm để kiểm tra từng phần tử. Nếu hàm trả về true, phần tử đó được giữ lại; nếu false, bị loại bỏ.
+
+$mode: (tùy chọn) – chỉ định cách lọc theo key hoặc value.
+
+Trong PHP, hàm ẩn danh (anonymous function) là hàm không có tên, thường được dùng làm đối số truyền vào các hàm như array_filter(), array_map(), v.v.
+
+✅ Cú pháp của hàm ẩn danh trong PHP:
+function ([tham_số]) use ([biến_bên_ngoài]) {
+    // phần thân hàm
+};
+🔍 Giải thích các phần:
+function (...): Định nghĩa một hàm ẩn danh.
+
+use (...): Cho phép sử dụng các biến từ bên ngoài hàm (vì hàm ẩn danh không tự động truy cập được biến bên ngoài).
+
+{ ... }: Phần nội dung (thân hàm).
+
+return: Trả về giá trị (nếu có).
+
+
+
+Hàm array_values() trong PHP được dùng để lấy ra tất cả các giá trị của một mảng và đánh lại chỉ số (index) từ 0, 1, 2... – bỏ qua các key gốc nếu có.
+
+🧠 Cú pháp:
+array_values(array $array): array
+
+=========================================
+
+1. count($data)
+Ý nghĩa: Đếm số phần tử trong mảng $data.
+
+Cú pháp:
+
+
+count($array, $mode = COUNT_NORMAL)
+$array: Mảng cần đếm.
+
+$mode: (tùy chọn) Nếu là COUNT_RECURSIVE, sẽ đếm cả các phần tử con trong mảng đa chiều.
+
+Ví dụ:
+$arr = [1, 2, 3];
+echo count($arr); // Kết quả: 3
+
+
+
+
+
+2. array_column($data, 'id')
+Ý nghĩa: Lấy toàn bộ các giá trị của cột 'id' trong mảng $data.
+
+Cú pháp:
+
+array_column($array, $column_key, $index_key = null)
+$array: Mảng nguồn (thường là mảng chứa nhiều mảng con).
+
+$column_key: Tên khóa muốn lấy giá trị.
+
+$index_key (tùy chọn): Nếu truyền vào, giá trị này sẽ được dùng làm key cho mảng mới.
+
+Ví dụ:
+
+$data = [
+    ['id' => 2, 'name' => 'Hung'],
+    ['id' => 5, 'name' => 'An']
+];
+print_r(array_column($data, 'id'));
+// Kết quả: [2, 5]
+
+
+3. max()
+Ý nghĩa: Trả về giá trị lớn nhất trong một mảng hoặc danh sách số.
+
+Cú pháp:
+
+max($value1, $value2, ..., $valueN)
+max(array $array)
+Ví dụ:
+
+$numbers = [2, 5, 1];
+echo max($numbers); // Kết quả: 5
